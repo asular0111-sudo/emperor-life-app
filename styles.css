@@ -1910,6 +1910,22 @@ textarea:focus {
     grid-template-columns: 1fr;
   }
 
+  #todoPage .summary-card {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #todoPage .summary-card div {
+    padding: 12px 10px;
+  }
+
+  #todoPage .summary-card strong {
+    font-size: 26px;
+  }
+
+  #todoPage .summary-card span {
+    font-size: 12px;
+  }
+
   .travel-summary {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -1997,11 +2013,13 @@ textarea:focus {
 
   .list-card,
   .todo-card {
-    grid-template-columns: auto minmax(0, 1fr) auto auto auto;
+    grid-template-columns: auto minmax(0, 1fr) repeat(3, 30px);
   }
 
   #todoPage .todo-card {
-    padding: 9px;
+    gap: 8px;
+    min-height: 78px;
+    padding: 11px;
   }
 
   #todoPage .check,
@@ -2016,15 +2034,32 @@ textarea:focus {
     font-size: 17px;
   }
 
+  .todo-card > div {
+    grid-column: 2 / -1;
+    min-width: 0;
+  }
+
   .todo-card .task-action,
   .todo-card .drag-handle,
   .todo-card .delete {
-    grid-row: 1;
+    grid-row: 2;
+  }
+
+  .todo-card .task-action:not(.drag-handle) {
+    grid-column: 3;
+  }
+
+  .todo-card .drag-handle {
+    grid-column: 4;
+  }
+
+  .todo-card .delete {
+    grid-column: 5;
   }
 
   #todoPage .todo-card.done::after {
-    right: 50px;
-    top: 34px;
+    right: 102px;
+    top: 48px;
     transform: rotate(-10deg) scale(0.72);
   }
 }
