@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>该用户正在当皇帝</title>
+    <meta name="theme-color" content="#fff8ea" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="当皇帝" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="./assets/emperor-avatar.png" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="compact-header">
+        <div class="date-card">
+          <strong id="clockText">12:49</strong>
+          <span id="dateText"></span>
+        </div>
+        <div class="header-title">
+          <p>DAILY HELPER</p>
+          <h1>该用户正在当皇帝</h1>
+        </div>
+      </header>
+
+      <section class="page active" id="todoPage" aria-labelledby="todoTitle">
+        <div class="todo-layout">
+          <aside class="todo-side">
+            <div class="section-head">
+              <div>
+                <p>TWELVE HOURS</p>
+                <h2 id="todoTitle">朕的十二时辰</h2>
+                <span class="todo-motto">皇帝宵旰，臣工忠勤</span>
+              </div>
+              <div class="emperor-status">
+                <img id="emperorStateImage" src="./assets/emperor-states/day-review.png" alt="小皇帝状态" />
+                <span id="emperorStateText">正在批阅奏章</span>
+              </div>
+              <button class="primary" id="openTodoDialog" type="button">拟旨</button>
+            </div>
+
+            <div class="summary-card">
+              <div>
+                <strong id="todoOpenCount">0</strong>
+                <span>件待批奏章</span>
+              </div>
+              <div>
+                <strong id="todoDoneCount">0</strong>
+                <span>件已下诏</span>
+              </div>
+            </div>
+
+            <div class="segment" role="tablist" aria-label="待办筛选">
+              <button class="active" type="button" data-todo-filter="today">今日</button>
+              <button type="button" data-todo-filter="pending">待完成</button>
+              <button type="button" data-todo-filter="calendar">日历</button>
+            </div>
+          </aside>
+
+          <section class="todo-main" aria-label="待办列表">
+            <div class="list" id="todoList"></div>
+            <p class="empty" id="todoEmpty">今天很清爽，还没有待办。</p>
+          </section>
+        </div>
+      </section>
+
+      <section class="page" id="foodPage" aria-labelledby="foodTitle">
+        <article class="imperial-kitchen" aria-labelledby="foodTitle">
+          <div class="kitchen-top">
+            <div class="kitchen-title">
+              <p>御膳房</p>
+              <div>
+                <h2 id="foodTitle">皇上，该用膳了</h2>
+                <img src="./assets/emperor-avatar.png" alt="小皇帝头像" />
+              </div>
+            </div>
+            <button class="round-tool" id="pickFood" type="button" title="换一桌" aria-label="换一桌">⇅</button>
+          </div>
+          <div class="kitchen-tabs" aria-label="御膳分类">
+            <span class="active">今日膳单 (3)</span>
+            <span>早膳</span>
+            <span>午膳</span>
+            <span>晚膳</span>
+          </div>
+          <div class="meal-menu-grid" aria-label="今日三餐推荐">
+            <div class="meal-dish breakfast">
+              <img id="breakfastPhoto" src="./assets/foods/soy_milk_youtiao.png" alt="" />
+              <small>早餐</small>
+              <strong id="breakfastFood">豆浆油条</strong>
+              <button class="meal-lock" type="button" data-meal-lock="breakfast">翻牌子</button>
+            </div>
+            <div class="meal-dish lunch">
+              <img id="lunchPhoto" src="./assets/foods/rice_noodles.png" alt="" />
+              <small>午餐</small>
+              <strong id="lunchFood">砂锅米线</strong>
+              <button class="meal-lock" type="button" data-meal-lock="lunch">翻牌子</button>
+            </div>
+            <div class="meal-dish dinner">
+              <img id="dinnerPhoto" src="./assets/foods/congee.png" alt="" />
+              <small>晚餐</small>
+              <strong id="dinnerFood">清粥小菜</strong>
+              <button class="meal-lock" type="button" data-meal-lock="dinner">翻牌子</button>
+            </div>
+          </div>
+          <p class="kitchen-note" id="foodReason">今天三餐安排好了，省下纠结的力气。</p>
+        </article>
+
+        <div class="section-title">陛下尽管吩咐</div>
+        <div class="play-grid">
+          <button class="play-card green" id="openFoodLibrary" type="button">
+            <img class="play-art" src="./assets/ui/waist-token.png" alt="" />
+            <strong>皇家膳单</strong>
+            <small>添加常吃选项和评价</small>
+          </button>
+          <button class="dice-play" id="randomFood" type="button" aria-label="手气开饭">
+            <span>🎲</span>
+          </button>
+          <button class="play-card blue" id="openFoodStats" type="button">
+            <img class="play-art" src="./assets/ui/lantern.png" alt="" />
+            <strong>膳食记录</strong>
+            <small>查看吃过几次</small>
+          </button>
+        </div>
+      </section>
+
+      <section class="page" id="travelPage" aria-labelledby="travelTitle">
+        <div class="travel-hero">
+          <div>
+            <p>IMPERIAL TOUR</p>
+            <h2 id="travelTitle">看看朕的江山</h2>
+            <span>微服私访，山河入册</span>
+          </div>
+          <button class="primary" id="openTravelDialog" type="button">记一程</button>
+        </div>
+
+        <div class="travel-summary">
+          <div>
+            <strong id="travelTotal">0</strong>
+            <span>处已巡游</span>
+          </div>
+          <div>
+            <strong id="travelCityTotal">0</strong>
+            <span>座城池</span>
+          </div>
+          <div>
+            <strong id="travelAvg">0.0</strong>
+            <span>平均兴致</span>
+          </div>
+        </div>
+
+        <div class="travel-board">
+          <div class="travel-board-head">
+            <strong>私访手札</strong>
+            <span id="travelLatest">暂无行程</span>
+          </div>
+          <div class="travel-map" aria-label="去过的地方地图">
+            <div class="travel-map-head">
+              <span>江山舆图</span>
+              <em id="travelMapHint">等待标点</em>
+            </div>
+            <div class="map-canvas" id="travelMap"></div>
+          </div>
+          <div class="list travel-list" id="travelList"></div>
+          <p class="empty" id="travelEmpty">还没有出巡记录，先记下第一处江山。</p>
+        </div>
+      </section>
+
+      <nav class="tabbar" aria-label="底部导航">
+        <button class="active" type="button" data-page="todoPage">
+          <span>✓</span>
+          时辰
+        </button>
+        <button type="button" data-page="foodPage">
+          <span>⌂</span>
+          御膳房
+        </button>
+        <button type="button" data-page="travelPage">
+          <span>◇</span>
+          江山
+        </button>
+      </nav>
+    </main>
+
+    <dialog id="todoDialog">
+      <form method="dialog" class="dialog-card" id="todoForm">
+        <div class="dialog-head">
+          <p>NEW TASK</p>
+          <button type="button" data-close="todoDialog" aria-label="关闭">×</button>
+        </div>
+        <h2>拟一道旨意</h2>
+        <label>
+          事项名称
+          <input id="todoName" type="text" placeholder="例如：买水果" autocomplete="off" required />
+        </label>
+        <div class="form-grid">
+          <label>
+            日期
+            <input id="todoDate" type="date" required />
+          </label>
+          <label>
+            时间
+            <input id="todoTime" type="time" />
+          </label>
+        </div>
+        <label>
+          分类
+          <select id="todoCategory">
+            <option>生活</option>
+            <option>学习</option>
+            <option>工作</option>
+            <option>购物</option>
+          </select>
+        </label>
+        <label>
+          备注
+          <textarea id="todoNote" rows="3" placeholder="补充提醒、地点或准备事项"></textarea>
+        </label>
+        <button class="primary wide" value="default" type="submit">保存待办</button>
+      </form>
+    </dialog>
+
+    <dialog id="foodDialog">
+      <div class="dialog-card food-library">
+        <div class="dialog-head">
+          <p>FOOD LIBRARY</p>
+          <button type="button" data-close="foodDialog" aria-label="关闭">×</button>
+        </div>
+        <h2>菜品库</h2>
+        <div class="food-library-list" id="foodLibraryList"></div>
+        <button class="add-food-button" id="addFoodButton" type="button">＋</button>
+      </div>
+    </dialog>
+
+    <dialog id="foodEditDialog">
+      <form method="dialog" class="dialog-card" id="foodForm">
+        <div class="dialog-head">
+          <p id="foodEditMode">NEW FOOD</p>
+          <button type="button" data-close="foodEditDialog" aria-label="关闭">×</button>
+        </div>
+        <h2 id="foodEditTitle">添加菜品</h2>
+        <input id="foodEditIndex" type="hidden" />
+        <label>
+          菜品名称
+          <input id="foodName" type="text" placeholder="例如：黄焖鸡米饭" autocomplete="off" required />
+        </label>
+        <label>
+          菜品分类
+          <input id="foodDesc" type="text" placeholder="例如：奶茶、日式、火锅烧烤、海鲜" autocomplete="off" />
+        </label>
+        <label>
+          评价等级
+          <select id="foodRating">
+            <option value="夯">夯</option>
+            <option value="顶级">顶级</option>
+            <option value="人上人">人上人</option>
+            <option value="NPC">NPC</option>
+            <option value="拉完了">拉完了</option>
+          </select>
+        </label>
+        <div class="dialog-actions">
+          <button class="danger" id="deleteFoodButton" type="button">删除</button>
+          <button class="primary" value="default" type="submit">保存菜品</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="foodStatsDialog">
+      <div class="dialog-card">
+        <div class="dialog-head">
+          <p>FOOD STATS</p>
+          <button type="button" data-close="foodStatsDialog" aria-label="关闭">×</button>
+        </div>
+        <h2>吃过统计</h2>
+        <div class="food-stats-list" id="foodStatsList"></div>
+      </div>
+    </dialog>
+
+    <dialog id="travelDialog">
+      <form method="dialog" class="dialog-card" id="travelForm">
+        <div class="dialog-head">
+          <p>NEW JOURNEY</p>
+          <button type="button" data-close="travelDialog" aria-label="关闭">×</button>
+        </div>
+        <h2>记一程微服私访</h2>
+        <div class="form-grid">
+          <label>
+            地点
+            <input id="travelPlace" type="text" placeholder="例如：西湖、故宫、成都" autocomplete="off" required />
+          </label>
+          <label>
+            日期
+            <input id="travelDate" type="date" required />
+          </label>
+        </div>
+        <div class="form-grid">
+          <label>
+            类型
+            <select id="travelType">
+              <option>山水</option>
+              <option>古迹</option>
+              <option>市集</option>
+              <option>美食</option>
+              <option>展馆</option>
+              <option>其他</option>
+            </select>
+          </label>
+          <label>
+            花费
+            <input id="travelCost" type="number" min="0" step="1" placeholder="例如：128" />
+          </label>
+        </div>
+        <label>
+          兴致：<span id="travelScoreText">4</span> 分
+          <input id="travelScore" type="range" min="1" max="5" step="0.5" value="4" />
+        </label>
+        <label>
+          随行
+          <input id="travelCompanion" type="text" placeholder="例如：独行、朋友、家人" autocomplete="off" />
+        </label>
+        <label>
+          见闻
+          <textarea id="travelNote" rows="3" placeholder="风景、路线、值得再去吗"></textarea>
+        </label>
+        <button class="primary wide" value="default" type="submit">收入舆图</button>
+      </form>
+    </dialog>
+
+    <script src="./assets/maps/china-provinces.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,24 @@
+{
+  "name": "该用户正在当皇帝",
+  "short_name": "当皇帝",
+  "description": "待办、御膳房、江山舆图的个人记录小程序",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fff8ea",
+  "theme_color": "#fff8ea",
+  "icons": [
+    {
+      "src": "./assets/emperor-avatar.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./assets/emperor-avatar.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
